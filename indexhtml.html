@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>등대독서회 | ㈜제주비 사내 독서동호회</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Noto Sans KR & Gowun Batang) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EA',
+                            200: '#EFE6D5',
+                            300: '#E2D3B7',
+                            400: '#CDB48B',
+                            500: '#D97706', /* Warm Amber */
+                            600: '#B45309',
+                            700: '#78350F',
+                            800: '#451A03',
+                            900: '#2D2623', /* Soft Dark Charcoal */
+                        },
+                        cozy: {
+                            card: '#FFFDF9',
+                            border: '#F3EED9',
+                            accent: '#C05621',
+                            tag: '#FEF3C7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        serif: ['Gowun Batang', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2D2623;
+            font-family: 'Noto Sans KR', sans-serif;
+            word-break: keep-all;
+        }
+        .font-serif-warm {
+            font-family: 'Gowun Batang', serif;
+        }
+        /* Custom subtle shadow */
+        .shadow-warm {
+            box-shadow: 0 10px 30px -5px rgba(217, 119, 6, 0.08), 0 4px 6px -2px rgba(45, 38, 35, 0.03);
+        }
+        .shadow-soft {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-warm-200 selection:text-warm-900">
+
+    <header class="sticky top-0 z-40 bg-warm-50/90 backdrop-blur-md border-b border-cozy-border">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-warm-500/10 flex items-center justify-center text-warm-600 group-hover:bg-warm-500 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-lighthouse text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif-warm text-xl font-bold tracking-tight text-warm-900 block leading-none">등대독서회</span>
+                        <span class="text-[10px] text-warm-600 font-medium tracking-wider uppercase">㈜제주비 사내동호회</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-warm-900/80">
+                    <a href="#info" class="hover:text-warm-600 transition-colors">모임안내</a>
+                    <a href="#about" class="hover:text-warm-600 transition-colors">핵심혜택</a>
+                    <a href="#books" class="hover:text-warm-600 transition-colors">도서목록</a>
+                    <a href="#faq" class="hover:text-warm-600 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <button onclick="openApplyModal()" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-warm-600 rounded-xl hover:bg-warm-700 shadow-md shadow-warm-500/20 transition-all hover:scale-105 active:scale-95 cursor-pointer">
+                    <i class="fa-regular fa-paper-plane mr-2 text-xs"></i> 참가가입 신청
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative overflow-hidden py-12 sm:py-16 bg-gradient-to-b from-warm-100/60 via-warm-50 to-warm-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cozy-tag text-warm-800 border border-warm-200 mb-5 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-warm-500 animate-pulse"></span>
+                ㈜제주비 임직원 누구나 참여 가능
+            </span>
+
+            <h1 class="font-serif-warm text-3xl sm:text-5xl font-bold text-warm-900 leading-tight mb-4">
+                금요일 점심,<br class="sm:hidden"> 책 한 권의 <span class="text-warm-600 underline decoration-warm-300 decoration-wavy decoration-2 underline-offset-6">지적 휴식</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-warm-900/80 max-w-lg mx-auto mb-8 font-medium">
+                맛있는 식사와 함께 자유롭게 의견을 나누는 사내 독서 소모임입니다.
+            </p>
+
+            <!-- Prominent Clickable Action Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto">
+                <button onclick="openApplyModal()" class="w-full p-4 text-base font-bold text-white bg-warm-600 rounded-2xl hover:bg-warm-700 shadow-warm transition-all flex items-center justify-center gap-2 cursor-pointer hover:-translate-y-0.5">
+                    <i class="fa-solid fa-user-plus text-sm"></i>
+                    동호회 참여 신청하기
+                </button>
+                <a href="#info" class="w-full p-4 text-base font-semibold text-warm-900 bg-white border-2 border-warm-200 rounded-2xl hover:border-warm-500 hover:bg-warm-50 transition-all text-center flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-clock text-sm text-warm-600"></i>
+                    모임 일정 안내
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="info" class="py-12 bg-cozy-card border-y border-cozy-border">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-warm-600 tracking-wider uppercase">INFO BOX</span>
+                <h2 class="font-serif-warm text-2xl font-bold text-warm-900 mt-1">모임 요약</h2>
+            </div>
+
+            <!-- Big Clickable Info Boxes -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-5 bg-warm-50 rounded-2xl border-2 border-cozy-border hover:border-warm-400 hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-warm-500 text-white flex items-center justify-center mb-3 text-lg font-bold">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span class="text-xs font-bold text-warm-600 uppercase">참가 대상</span>
+                    <h3 class="font-bold text-warm-900 text-base mt-0.5">㈜제주비 임직원</h3>
+                    <p class="text-xs text-warm-900/60 mt-1">신입사원 ~ 임원 누구나</p>
+                </div>
+
+                <div class="p-5 bg-warm-50 rounded-2xl border-2 border-cozy-border hover:border-warm-400 hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-warm-500 text-white flex items-center justify-center mb-3 text-lg font-bold">
+                        <i class="fa-solid fa-calendar-day"></i>
+                    </div>
+                    <span class="text-xs font-bold text-warm-600 uppercase">정기 일시</span>
+                    <h3 class="font-bold text-warm-900 text-base mt-0.5">매주 금요일 11:00~13:00</h3>
+                    <p class="text-xs text-warm-900/60 mt-1">점심시간 연계 진행</p>
+                </div>
+
+                <div class="p-5 bg-warm-50 rounded-2xl border-2 border-cozy-border hover:border-warm-400 hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-warm-500 text-white flex items-center justify-center mb-3 text-lg font-bold">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <span class="text-xs font-bold text-warm-600 uppercase">모임 장소</span>
+                    <h3 class="font-bold text-warm-900 text-base mt-0.5">본관 3층 회의실</h3>
+                    <p class="text-xs text-warm-900/60 mt-1">빔프로젝트 & 음향 완비</p>
+                </div>
+
+                <div class="p-5 bg-warm-50 rounded-2xl border-2 border-cozy-border hover:border-warm-400 hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-warm-500 text-white flex items-center justify-center mb-3 text-lg font-bold">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span class="text-xs font-bold text-warm-600 uppercase">특별 혜택</span>
+                    <h3 class="font-bold text-warm-900 text-base mt-0.5">도시락 & 도서 지원</h3>
+                    <p class="text-xs text-warm-900/60 mt-1">회비 없이 동호회비 전액 지원</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-12 bg-warm-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-warm-600 tracking-wider uppercase">WHY JOIN</span>
+                <h2 class="font-serif-warm text-2xl font-bold text-warm-900 mt-1">3가지 핵심 혜택</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+                <!-- Box 1 -->
+                <div onclick="openApplyModal()" class="p-6 bg-white rounded-2xl border-2 border-cozy-border hover:border-warm-500 hover:shadow-lg transition-all cursor-pointer group">
+                    <div class="w-12 h-12 rounded-xl bg-warm-100 group-hover:bg-warm-500 group-hover:text-white flex items-center justify-center text-warm-600 mb-4 text-xl transition-colors">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <h3 class="font-serif-warm text-lg font-bold text-warm-900 mb-1">1. 무료 도서 지급</h3>
+                    <p class="text-xs text-warm-900/70 leading-relaxed">
+                        매월 정기 선정 도서를 동호회 지원금으로 지원합니다.
+                    </p>
+                </div>
+
+                <!-- Box 2 -->
+                <div onclick="openApplyModal()" class="p-6 bg-white rounded-2xl border-2 border-cozy-border hover:border-warm-500 hover:shadow-lg transition-all cursor-pointer group">
+                    <div class="w-12 h-12 rounded-xl bg-warm-100 group-hover:bg-warm-500 group-hover:text-white flex items-center justify-center text-warm-600 mb-4 text-xl transition-colors">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="font-serif-warm text-lg font-bold text-warm-900 mb-1">2. 수평적 자유 토론</h3>
+                    <p class="text-xs text-warm-900/70 leading-relaxed">
+                        직급 구분 없이 편안하게 의견과 아이디어를 공유합니다.
+                    </p>
+                </div>
+
+                <!-- Box 3 -->
+                <div onclick="openApplyModal()" class="p-6 bg-white rounded-2xl border-2 border-cozy-border hover:border-warm-500 hover:shadow-lg transition-all cursor-pointer group">
+                    <div class="w-12 h-12 rounded-xl bg-warm-100 group-hover:bg-warm-500 group-hover:text-white flex items-center justify-center text-warm-600 mb-4 text-xl transition-colors">
+                        <i class="fa-solid fa-box text-lg"></i>
+                    </div>
+                    <h3 class="font-serif-warm text-lg font-bold text-warm-900 mb-1">3. 정갈한 점심 제공</h3>
+                    <p class="text-xs text-warm-900/70 leading-relaxed">
+                        금요일 모임마다 맛있는 점심 도시락과 음료를 제공합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-cozy-card border-t border-cozy-border">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-warm-600 tracking-wider uppercase">SCHEDULE</span>
+                <h2 class="font-serif-warm text-2xl font-bold text-warm-900 mt-1">모임 진행 순서 (2시간)</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="p-5 bg-warm-50 rounded-2xl border border-cozy-border">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-warm-500 text-white font-bold text-xs">11:00 - 11:30</span>
+                    <h4 class="font-bold text-warm-900 text-base mt-3">식사 & 근황 수다</h4>
+                    <p class="text-xs text-warm-900/70 mt-1">제공되는 도시락을 먹으며 편안하게 소통</p>
+                </div>
+
+                <div class="p-5 bg-warm-50 rounded-2xl border border-cozy-border">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-warm-500 text-white font-bold text-xs">11:30 - 12:30</span>
+                    <h4 class="font-bold text-warm-900 text-base mt-3">발제 & 독서 토론</h4>
+                    <p class="text-xs text-warm-900/70 mt-1">핵심 주제 요약 발표 후 자유로운 의견 교환</p>
+                </div>
+
+                <div class="p-5 bg-warm-50 rounded-2xl border border-cozy-border">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-warm-500 text-white font-bold text-xs">12:30 - 13:00</span>
+                    <h4 class="font-bold text-warm-900 text-base mt-3">소감 공유 & 마무리</h4>
+                    <p class="text-xs text-warm-900/70 mt-1">인상 깊은 한 줄 공유 및 다음 도서 정하기</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="books" class="py-12 bg-warm-100/40 border-t border-cozy-border">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-warm-600 tracking-wider uppercase">READING LIST</span>
+                <h2 class="font-serif-warm text-2xl font-bold text-warm-900 mt-1">최근 읽은 도서</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-5">
+                <!-- Book Card 1 -->
+                <div class="bg-cozy-card rounded-2xl border-2 border-cozy-border p-5 hover:border-warm-400 transition-all flex flex-col justify-between shadow-sm">
+                    <div>
+                        <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded bg-warm-600 text-white mb-3">이번 달 도서</span>
+                        <h3 class="font-serif-warm font-bold text-base text-warm-900">원씽 (The One Thing)</h3>
+                        <p class="text-xs text-warm-900/60 mt-0.5">게리 켈러 저</p>
+                        <p class="text-xs text-warm-900/70 mt-3">단 하나의 핵심에 집중하는 성과 창출법</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cozy-border text-xs text-warm-600 font-bold">
+                        <i class="fa-regular fa-calendar mr-1"></i> 이번 주 금요일 토론
+                    </div>
+                </div>
+
+                <!-- Book Card 2 -->
+                <div class="bg-cozy-card rounded-2xl border-2 border-cozy-border p-5 hover:border-warm-400 transition-all flex flex-col justify-between shadow-sm">
+                    <div>
+                        <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded bg-warm-200 text-warm-800 mb-3">완료 도서</span>
+                        <h3 class="font-serif-warm font-bold text-base text-warm-900">물고기는 존재하지 않는다</h3>
+                        <p class="text-xs text-warm-900/60 mt-0.5">룰루 밀러 저</p>
+                        <p class="text-xs text-warm-900/70 mt-3">질서와 관념의 틀을 깨트리는 경이로운 과학 에세이</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cozy-border text-xs text-emerald-600 font-bold">
+                        <i class="fa-solid fa-check mr-1"></i> 토론 완료 (평점 4.8)
+                    </div>
+                </div>
+
+                <!-- Book Card 3 -->
+                <div class="bg-cozy-card rounded-2xl border-2 border-cozy-border p-5 hover:border-warm-400 transition-all flex flex-col justify-between shadow-sm">
+                    <div>
+                        <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded bg-warm-200 text-warm-800 mb-3">완료 도서</span>
+                        <h3 class="font-serif-warm font-bold text-base text-warm-900">아주 작은 습관의 힘</h3>
+                        <p class="text-xs text-warm-900/60 mt-0.5">제임스 클리어 저</p>
+                        <p class="text-xs text-warm-900/70 mt-3">매일 1%의 변화가 만들어내는 확실한 성과</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cozy-border text-xs text-emerald-600 font-bold">
+                        <i class="fa-solid fa-check mr-1"></i> 토론 완료 (평점 4.9)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-12 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-warm-600 tracking-wider uppercase">FAQ</span>
+                <h2 class="font-serif-warm text-2xl font-bold text-warm-900 mt-1">자주 묻는 질문</h2>
+            </div>
+
+            <div class="space-y-3">
+                <!-- FAQ Item 1 -->
+                <div class="border-2 border-cozy-border rounded-2xl bg-warm-50 overflow-hidden hover:border-warm-400 transition-all">
+                    <button onclick="toggleFaq('faq1')" class="w-full text-left p-4 flex items-center justify-between gap-4 font-bold text-warm-900 text-sm cursor-pointer">
+                        <span>Q. 책을 다 못 읽고 참여해도 되나요?</span>
+                        <i id="faq1-icon" class="fa-solid fa-chevron-down text-warm-500 text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq1" class="hidden px-4 pb-4 text-xs text-warm-900/80 border-t border-cozy-border pt-2">
+                        네! 모임 시작 시 10분 요약 브리핑이 제공되어 문제없이 토론에 참여하실 수 있습니다.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border-2 border-cozy-border rounded-2xl bg-warm-50 overflow-hidden hover:border-warm-400 transition-all">
+                    <button onclick="toggleFaq('faq2')" class="w-full text-left p-4 flex items-center justify-between gap-4 font-bold text-warm-900 text-sm cursor-pointer">
+                        <span>Q. 식사와 도서비용은 지원되나요?</span>
+                        <i id="faq2-icon" class="fa-solid fa-chevron-down text-warm-500 text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq2" class="hidden px-4 pb-4 text-xs text-warm-900/80 border-t border-cozy-border pt-2">
+                        네! 매주 정갈한 점심 도시락과 매월 정기 도서 비용은 사내 동호회비로 전액 지원됩니다.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border-2 border-cozy-border rounded-2xl bg-warm-50 overflow-hidden hover:border-warm-400 transition-all">
+                    <button onclick="toggleFaq('faq3')" class="w-full text-left p-4 flex items-center justify-between gap-4 font-bold text-warm-900 text-sm cursor-pointer">
+                        <span>Q. 신입사원도 바로 가입 가능한가요?</span>
+                        <i id="faq3-icon" class="fa-solid fa-chevron-down text-warm-500 text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq3" class="hidden px-4 pb-4 text-xs text-warm-900/80 border-t border-cozy-border pt-2">
+                        물론입니다! 타 부서 동료 및 선배님들과 편안하게 친해질 수 있는 최고의 소모임입니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-warm-200/40 border-t border-cozy-border">
+        <div class="max-w-xl mx-auto px-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-warm-500 text-white flex items-center justify-center text-xl mx-auto mb-4 shadow-warm">
+                <i class="fa-solid fa-lighthouse"></i>
+            </div>
+            <h2 class="font-serif-warm text-2xl font-bold text-warm-900 mb-2">
+                이번 주 금요일, 등대독서회와 함께하세요!
+            </h2>
+            <p class="text-xs text-warm-900/70 mb-6">
+                지금 신청하시면 이번 주 금요일 도시락을 함께 준비해 드립니다.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="openApplyModal()" class="w-full sm:w-auto px-8 py-3.5 text-sm font-bold text-white bg-warm-600 rounded-xl hover:bg-warm-700 shadow-warm transition-all cursor-pointer">
+                    참가 신청하기
+                </button>
+                <button onclick="copyContactEmail()" class="w-full sm:w-auto px-6 py-3.5 text-xs font-bold text-warm-900 bg-white border border-cozy-border rounded-xl hover:bg-warm-50 transition-all cursor-pointer">
+                    <i class="fa-regular fa-copy mr-1.5"></i> 담당자 메일 복사
+                </button>
+            </div>
+            
+            <p id="copyToast" class="text-xs font-semibold text-warm-600 mt-2 opacity-0 transition-opacity duration-300">
+                ✓ 담당자 이메일(reading@jejub.com) 복사 완료!
+            </p>
+        </div>
+    </section>
+
+    <footer class="bg-warm-900 text-warm-200/80 py-12 border-t border-warm-800 text-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-warm-700 flex items-center justify-center text-warm-300">
+                        <i class="fa-solid fa-lighthouse"></i>
+                    </div>
+                    <div>
+                        <p class="font-serif-warm font-bold text-sm text-white">등대독서회</p>
+                        <p class="text-[11px] text-warm-400">㈜제주비 공식 사내독서 소모임</p>
+                    </div>
+                </div>
+
+                <div class="text-center md:text-right text-warm-400 leading-relaxed">
+                    <p>장소: 본관 3층 회의실 | 일시: 매주 금요일 11:00 ~ 13:00</p>
+                    <p class="mt-1">© 2026 ㈜제주비 등대독서회. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Form (Hidden by default) -->
+    <div id="applyModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-warm-900/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-cozy-card w-full max-w-md rounded-3xl p-6 sm:p-8 border border-cozy-border shadow-2xl relative transform scale-95 transition-transform duration-300" id="modalContent">
+            <button onclick="closeApplyModal()" class="absolute top-5 right-5 text-warm-900/40 hover:text-warm-900 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-warm-100 text-warm-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-pen-nib"></i>
+                </div>
+                <h3 class="font-serif-warm text-xl font-bold text-warm-900">등대독서회 참가 신청</h3>
+                <p class="text-xs text-warm-900/60 mt-1">정보를 입력해 주시면 확인 후 이번 주 식사 수량을 준비해 드립니다.</p>
+            </div>
+
+            <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-warm-900 mb-1">성함</label>
+                    <input type="text" required placeholder="예: 홍길동" class="w-full px-4 py-2.5 rounded-xl border border-cozy-border bg-warm-50 text-xs text-warm-900 focus:outline-none focus:ring-2 focus:ring-warm-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-warm-900 mb-1">소속 부서</label>
+                    <input type="text" required placeholder="예: 경영기획팀" class="w-full px-4 py-2.5 rounded-xl border border-cozy-border bg-warm-50 text-xs text-warm-900 focus:outline-none focus:ring-2 focus:ring-warm-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-warm-900 mb-1">사내 이메일 / 연락처</label>
+                    <input type="email" required placeholder="example@jejub.com" class="w-full px-4 py-2.5 rounded-xl border border-cozy-border bg-warm-50 text-xs text-warm-900 focus:outline-none focus:ring-2 focus:ring-warm-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-warm-900 mb-1">한마디 또는 문의사항 (선택)</label>
+                    <textarea rows="2" placeholder="기대하는 점이나 궁금한 점을 적어주세요." class="w-full px-4 py-2.5 rounded-xl border border-cozy-border bg-warm-50 text-xs text-warm-900 focus:outline-none focus:ring-2 focus:ring-warm-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 text-sm font-bold text-white bg-warm-600 rounded-xl hover:bg-warm-700 transition-all mt-2 shadow-warm">
+                    가입 신청 제출하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Accordion Toggle Function
+        function toggleFaq(id) {
+            const element = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                element.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Modal Controls
+        function openApplyModal() {
+            const modal = document.getElementById('applyModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+        }
+
+        function closeApplyModal() {
+            const modal = document.getElementById('applyModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+        }
+
+        // Form Submit Simulation
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert("신청이 완료되었습니다! 담당자가 확인 후 사내 메일로 안내드리겠습니다. 💡");
+            closeApplyModal();
+        }
+
+        // Copy Email Function
+        function copyContactEmail() {
+            const email = "reading@jejub.com";
+            
+            // Clipboard fallback
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = email;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
